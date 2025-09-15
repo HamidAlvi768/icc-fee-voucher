@@ -1,0 +1,642 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Fee Voucher</title>
+    <style>
+      :root {
+        /* Black and White Color Scheme */
+        --color-primary: oklch(0% 0 0);
+        --color-border: oklch(0% 0 0);
+        --color-background: oklch(100% 0 0);
+        --color-gray-light: oklch(96% 0 0);
+        --color-gray-medium: oklch(88% 0 0);
+        --color-gray-dark: oklch(50% 0 0);
+        --color-black: oklch(0% 0 0);
+
+        /* Typography with Responsive Clamp Values */
+        --font-size-xs: clamp(0.625rem, 1.5vw, 0.75rem); /* 10px -> 12px */
+        --font-size-sm: clamp(0.75rem, 2vw, 0.875rem); /* 12px -> 14px */
+        --font-size-base: clamp(0.875rem, 2.5vw, 1rem); /* 14px -> 16px */
+        --font-size-lg: clamp(1rem, 3vw, 1.125rem); /* 16px -> 18px */
+        --font-size-xl: clamp(1.125rem, 4vw, 1.5rem); /* 18px -> 24px */
+        --font-size-2xl: clamp(1.5rem, 5vw, 2rem); /* 24px -> 32px */
+        --font-size-3xl: clamp(1.75rem, 6vw, 2.25rem); /* 28px -> 36px */
+
+        --font-weight-normal: 400;
+        --font-weight-bold: 700;
+        --font-weight-bolder: 800;
+
+        /* Spacing */
+        --spacing-xxs: 0.25rem;
+        --spacing-xs: 0.5rem;
+        --spacing-sm: 0.625rem;
+        --spacing-md: 1rem;
+        --spacing-lg: 1.25rem;
+        --spacing-xl: 1.5rem;
+
+        /* Layout */
+        --padding-cell: 0.5rem 0.625rem;
+        --padding-section: 1rem;
+        --padding-container: 1.25rem;
+        --margin-section: 0.625rem;
+
+        /* Borders */
+        --border-width: 1px;
+        --border-width-thick: 2px;
+        --border-width-extra-thick: 4px;
+      }
+
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+      }
+
+      body {
+        font-family: Arial, sans-serif;
+        background: var(--color-background);
+        padding: var(--spacing-lg);
+        font-size: var(--font-size-xs);
+        color: var(--color-primary);
+      }
+
+      .voucher-container {
+        max-width: 45vw;
+        margin: 0 auto;
+        background: var(--color-background);
+        position: relative;
+        padding: 1rem;
+        border: 1px solid;
+      }
+
+      @media screen and (max-width: 1200px) {
+        .voucher-container {
+          max-width: 75vw;
+        }
+      }
+
+      /* Common Section Styles */
+      .section {
+      }
+
+      .section-header {
+        background: var(--color-gray-light);
+        padding: var(--spacing-xs) var(--spacing-sm);
+        font-size: var(--font-size-base);
+        border: var(--border-width) solid var(--color-border);
+        border-top: 0;
+      }
+
+      .divider {
+        border: none;
+        border-top: var(--border-width) solid var(--color-gray-dark);
+        margin: var(--spacing-md) 0;
+      }
+
+      /* Header Section */
+      .header {
+        display: flex;
+        align-items: center;
+        padding: var(--padding-section) var(--spacing-lg);
+        border: var(--border-width) solid var(--color-border);
+        border-bottom: 0;
+      }
+
+      .logo-container {
+        width: 100px;
+        height: 80px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        margin-right: var(--spacing-lg);
+      }
+
+      .logo-image {
+        width: 100px;
+        height: 100px;
+        object-fit: contain;
+      }
+
+      .institution-info {
+        flex: 1;
+        text-align: center;
+      }
+
+      .institution-name {
+        font-size: var(--font-size-xl);
+        font-weight: var(--font-weight-bold);
+        letter-spacing: clamp(1px, 0.25vw, 2px);
+        margin-bottom: var(--spacing-xs);
+      }
+
+      .institution-address {
+        font-size: var(--font-size-base);
+        letter-spacing: clamp(0.5px, 0.15vw, 1px);
+      }
+
+      /* Invoice Banner */
+      .invoice-banner {
+        border: var(--border-width) solid var(--color-border);
+        margin: 0;
+      }
+
+      .invoice-header {
+        background: var(--color-gray-light);
+        padding: var(--spacing-sm) var(--spacing-lg);
+        display: flex;
+        flex-direction: row;
+        align-items: center;
+        justify-content: center;
+        gap: var(--spacing-xs);
+        border-bottom: var(--border-width) solid var(--color-border);
+      }
+
+      .invoice-title {
+        font-weight: var(--font-weight-bold);
+        font-size: var(--font-size-base);
+        margin: 0;
+      }
+
+      .invoice-id {
+        font-weight: var(--font-weight-normal);
+        font-size: var(--font-size-sm);
+        margin: 0;
+      }
+
+      .invoice-content {
+        display: flex;
+        min-height: 120px;
+      }
+
+      .bill-logo {
+        width: 150px;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        border-right: var(--border-width) solid var(--color-border);
+        padding: var(--spacing-sm);
+      }
+
+      .bill-logo-image {
+        width: 80px;
+        height: 40px;
+        object-fit: contain;
+        margin-bottom: var(--spacing-xs);
+      }
+
+      .payment-options {
+        flex: 1;
+        padding: var(--spacing-md) var(--spacing-lg);
+      }
+
+      .payment-section {
+        margin-bottom: var(--spacing-sm);
+        padding-bottom: var(--spacing-sm);
+      }
+
+      .payment-section:first-child {
+        border-bottom: var(--border-width) solid var(--color-gray-dark);
+        margin-left: calc(-1 * var(--spacing-lg));
+        margin-right: calc(-1 * var(--spacing-lg));
+        padding-left: var(--spacing-lg);
+        padding-right: var(--spacing-lg);
+      }
+
+      .payment-section:last-child {
+        margin-bottom: 0;
+        padding-bottom: 0;
+      }
+
+      .payment-title {
+        font-weight: var(--font-weight-bold);
+        margin-bottom: var(--spacing-xs);
+        font-size: var(--font-size-xs);
+      }
+
+      .payment-list {
+        display: flex;
+        gap: var(--spacing-md);
+        padding-left: var(--spacing-lg);
+        font-size: var(--font-size-xs);
+      }
+
+      .payment-item {
+        display: flex;
+        align-items: center;
+      }
+
+      .payment-item::before {
+        content: "•";
+        margin-right: var(--spacing-xs);
+        font-size: var(--font-size-base);
+      }
+
+      .payment-item span {
+        min-width: 100px;
+        display: inline-block;
+      }
+
+      /* Campus Bar */
+      .info-bar {
+        background: var(--color-gray-light);
+        padding: var(--spacing-xs) var(--spacing-lg);
+        display: flex;
+        justify-content: space-between;
+        border: var(--border-width) solid var(--color-border);
+        font-size: var(--font-size-sm);
+        border-top: 0;
+        border-bottom: 0;
+      }
+      .info-bar span:first-child {
+        flex: 1;
+        margin-left: 5rem;
+        text-align: center;
+      }
+
+      /* Table Styles */
+      .data-table {
+        width: 100%;
+        border-collapse: collapse;
+      }
+
+      .data-table td {
+        padding: var(--padding-cell);
+        border: var(--border-width) solid var(--color-border);
+        font-size: var(--font-size-xs);
+      }
+
+      .table-label {
+        width: 25%;
+        font-weight: var(--font-weight-bold);
+      }
+
+      .table-value {
+        width: 25%;
+      }
+
+      /* Fee Table Specific */
+      .fee-table {
+        width: 100%;
+        border-collapse: collapse;
+      }
+
+      .fee-table td {
+        padding: var(--padding-cell);
+        border: var(--border-width) solid var(--color-border);
+        font-size: var(--font-size-xs);
+      }
+
+      .fee-label {
+        width: 40%;
+      }
+
+      .fee-value {
+        width: 60%;
+        text-align: right;
+      }
+
+      .highlight-row {
+        background: var(--color-gray-light);
+        font-weight: var(--font-weight-bold);
+      }
+
+      .text-small {
+        font-size: var(--font-size-xs);
+      }
+
+      /* Challan Date */
+      .date-field {
+        padding: var(--spacing-sm) 0;
+        font-size: var(--font-size-sm);
+      }
+
+      /* Notes */
+      .notes-section {
+        padding: var(--padding-section) 0;
+        font-size: var(--font-size-xs);
+        line-height: 1.8;
+      }
+
+      .note-title {
+        font-weight: var(--font-weight-bold);
+      }
+
+      .note-item {
+        /* margin-bottom: var(--spacing-xs); */
+      }
+
+      /* Paid Stamp Image */
+      .status-stamp {
+        position: absolute;
+        bottom: 190px;
+        right: 50px;
+        width: 200px;
+        height: 120px;
+        transform: rotate(-5deg);
+      }
+
+      .status-stamp img {
+        width: 100%;
+        height: 100%;
+        object-fit: contain;
+      }
+
+      /* Footer */
+      .footer-section {
+        padding: var(--spacing-lg) var(--spacing-md);
+        border-top: var(--border-width) solid var(--color-gray-dark);
+      }
+
+      /* Tablet and Mobile Spacing Adjustments */
+      @media screen and (max-width: 992px) {
+        :root {
+          --spacing-xxs: 0.125rem; /* 2px */
+          --spacing-xs: 0.25rem; /* 4px */
+          --spacing-sm: 0.375rem; /* 6px */
+          --spacing-md: 0.5rem; /* 8px */
+          --spacing-lg: 0.625rem; /* 10px */
+          --spacing-xl: 0.75rem; /* 12px */
+          --padding-cell: 0.25rem 0.375rem; /* 4px 6px */
+          --padding-section: 0.5rem; /* 8px */
+          --padding-container: 0.75rem; /* 12px */
+          --margin-section: 0.375rem; /* 6px */
+        }
+
+        .payment-list {
+          gap: 0;
+          flex-wrap: wrap;
+        }
+      }
+
+      /* Additional Mobile Optimizations */
+      @media screen and (max-width: 768px) {
+        :root {
+          --spacing-xxs: 0.0625rem; /* 1px */
+          --spacing-xs: 0.125rem; /* 2px */
+          --spacing-sm: 0.25rem; /* 4px */
+          --spacing-md: 0.375rem; /* 6px */
+          --spacing-lg: 0.5rem; /* 8px */
+          --spacing-xl: 0.625rem; /* 10px */
+          --padding-cell: 0.125rem 0.25rem; /* 2px 4px */
+          --padding-section: 0.25rem; /* 4px */
+          --padding-container: 0.5rem; /* 8px */
+          --margin-section: 0.25rem; /* 4px */
+        }
+
+        .invoice-content {
+          display: none;
+        }
+
+        .bill-logo {
+          width: 100%;
+          border-right: none;
+          border-bottom: var(--border-width) solid var(--color-border);
+        }
+        body {
+          padding: var(--spacing-xs);
+        }
+
+        .header {
+          padding: var(--spacing-sm) var(--spacing-md);
+        }
+
+        .logo-container {
+          width: 60px;
+          height: 60px;
+          margin-right: var(--spacing-md);
+        }
+
+        .logo-image {
+          width: 50px;
+          height: 50px;
+        }
+
+        .invoice-content {
+          flex-direction: column;
+        }
+
+        .bill-logo {
+          width: 100%;
+          border-right: none;
+          border-bottom: var(--border-width) solid var(--color-border);
+          padding: var(--spacing-xs);
+        }
+
+        .info-bar span:first-child {
+          margin-left: 0;
+        }
+
+        .data-table td {
+          padding: var(--spacing-xs);
+        }
+
+        .status-stamp {
+          width: 150px;
+          height: 90px;
+          bottom: 150px;
+          right: 20px;
+        }
+      }
+
+      /* Print Optimization */
+      @media print {
+        body {
+          padding: 0;
+          background: white;
+        }
+
+        .voucher-container {
+          border-width: 2px;
+          max-width: 100%;
+        }
+
+        /* Ensure all grays are distinct in print */
+        .table-label,
+        .info-bar {
+          -webkit-print-color-adjust: exact;
+          print-color-adjust: exact;
+        }
+
+        .section-header,
+        .invoice-header,
+        .highlight-row {
+          background: oklch(94% 0 0) !important;
+          -webkit-print-color-adjust: exact;
+          print-color-adjust: exact;
+        }
+        .invoice-header {
+          border-left: 1px solid;
+        }
+
+        /* Ensure borders are visible */
+        * {
+          border-color: oklch(0% 0 0) !important;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <div class="voucher-container">
+      <!-- Header -->
+      <div class="header">
+        <div class="logo-container">
+          <img
+            src="logo.png"
+            alt="Islamabad Career College Logo"
+            class="logo-image"
+          />
+        </div>
+        <div class="institution-info">
+          <div class="institution-name">ISLAMABAD CAREER COLLEGE</div>
+          <div class="institution-address">5, A.K. Brohi Road, H-11/4</div>
+        </div>
+      </div>
+
+      <!-- Invoice Banner -->
+      <div class="invoice-banner">
+        <div class="invoice-header">
+          <div class="invoice-title">KUICKPAY INVOICE</div>
+          <div class="invoice-id">ID: 100333202405523</div>
+        </div>
+        <div class="invoice-content">
+          <div class="bill-logo">
+            <img
+              src="kuickpay-logo.png"
+              alt="KUICKPAY Logo"
+              class="bill-logo-image"
+            />
+          </div>
+          <div class="payment-options">
+            <div class="payment-section">
+              <div class="payment-title">
+                Pay in CASH using KUICKPAY Invoice ID at:
+              </div>
+              <div class="payment-list">
+                <div class="payment-item"><span>Meezan Bank</span></div>
+                <div class="payment-item"><span>Habib Metro Bank</span></div>
+                <div class="payment-item"><span>Bank Alfalah</span></div>
+                <div class="payment-item">TCS</div>
+              </div>
+              <div class="payment-list">
+                <div class="payment-item"><span>Faysal Bank</span></div>
+                <div class="payment-item"><span>Al Baraka Bank</span></div>
+                <div class="payment-item"><span>Silk Bank</span></div>
+                <div class="payment-item">Leopards</div>
+              </div>
+            </div>
+            <div class="payment-section">
+              <div class="payment-title">
+                Pay ONLINE using KUICKPAY Invoice ID via:
+              </div>
+              <div class="payment-list">
+                <div class="payment-item"><span>Mobile Banking</span></div>
+                <div class="payment-item"><span>Internet Banking</span></div>
+                <div class="payment-item">
+                  <span style="min-width: 200px"
+                    >EasyPaisa & JazzCash Wallets</span
+                  >
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Campus Bar -->
+      <div class="info-bar">
+        <span>FH Campus (H-11)</span>
+        <span>(Student Copy)</span>
+      </div>
+
+      <!-- Student Details -->
+      <div class="section">
+        <table class="data-table">
+          <tr>
+            <td class="table-label">Name :</td>
+            <td class="table-value" colspan="3"></td>
+          </tr>
+          <tr>
+            <td class="table-label">Class :</td>
+            <td class="table-value" colspan="3">Senior Montessori - CASA-G</td>
+          </tr>
+          <tr>
+            <td class="table-label">Session :</td>
+            <td class="table-value">Academic Year For Session 2025-26</td>
+            <td class="table-label">Due Date :</td>
+            <td class="table-value">10-Sep-2025</td>
+          </tr>
+          <tr>
+            <td class="table-label">Admission No :</td>
+            <td class="table-value">ADM-202405523</td>
+            <td class="table-label">Validity Date :</td>
+            <td class="table-value">25-Sep-2025</td>
+          </tr>
+          <tr>
+            <td class="table-label">Period :</td>
+            <td class="table-value">Sep-2025</td>
+            <td class="table-label">Challan No. :</td>
+            <td class="table-value">2509003439</td>
+          </tr>
+        </table>
+
+        <!-- Fee Details -->
+        <div>
+          <div class="section-header" style="border-bottom: none">
+            <span>Fee Details</span>
+            <span style="float: right">Total</span>
+          </div>
+          <table class="fee-table">
+            <tr>
+              <td class="fee-label">Tuition Fee September</td>
+              <td class="fee-value">13880</td>
+            </tr>
+            <tr>
+              <td class="fee-label">Adjusted</td>
+              <td class="fee-value">13880</td>
+            </tr>
+            <tr class="highlight-row">
+              <td class="fee-label">Total Receivable</td>
+              <td class="fee-value">0</td>
+            </tr>
+            <tr>
+              <td colspan="2" class="text-small">
+                In Words : Zero Rupees Only
+              </td>
+            </tr>
+          </table>
+        </div>
+
+        <!-- Challan Date -->
+        <div class="date-field">
+          <strong>Challan Date :</strong> 01-Sep-2025
+        </div>
+      </div>
+
+      <!-- Notes Section -->
+      <div class="notes-section">
+        <p class="note-title"><strong>Note:</strong></p>
+        <p class="note-item">1- Dues must be paid on or before due date.</p>
+        <p class="note-item">
+          2- For payment related queries Call or WhatsApp at 0333 0325467 | 0317
+          2893669
+        </p>
+        <p class="note-item">
+          3- For Cash payments, please keep the paid voucher receipt for any
+          future reference
+        </p>
+        <p class="note-item">
+          4- For a detailed explanation of the payment choices visit
+          https://www.aispk.org/feeprocess/
+        </p>
+      </div>
+
+      <!-- Paid Stamp -->
+      <div class="status-stamp">
+        <img src="paid.png" alt="PAID Stamp" />
+      </div>
+    </div>
+  </body>
+</html>
